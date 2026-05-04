@@ -31,10 +31,11 @@ struct StudentsDetailScreen: View {
             
             CustomButton(title: "Edit", action: {
                 navigateToNext = true
-            }) .padding(.leading,50)
-                .padding(.trailing,50)
+            }) .padding([.leading,.trailing],50)
                 
         }
+        .foregroundColor(Color.black)
+        .padding(.horizontal,10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .navigationBarBackButtonHidden(true)
         .navigationDestination(isPresented: $navigateToNext) {
@@ -46,8 +47,11 @@ struct StudentsDetailScreen: View {
             CstomTextViews(title: label, font: .system(size: 20), width: 140, alignnment: .topLeading)
                 .bold()
             CstomTextViews(title: value, font: .system(size: 20), width: .infinity, showBorder: false, alignnment: .leading)
-        }.padding(.leading,40)
-        
+                
+        }
+        .padding(.leading,50)
+        .frame(height: 60)
+
     }
 }
 
